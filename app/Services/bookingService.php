@@ -7,6 +7,7 @@ use App\Repositories\OrderRepository;
 use Illuminate\Support\Facades\Auth;
 use App\Notifications\Notification;
 use App\Notifications\NotificationMessageBuilder;
+use InvalidArgumentException;
 use Session;
 
 class bookingService
@@ -24,10 +25,8 @@ class bookingService
 
     public function proceedOrder(OrderProceedRequest $request)
     {
-        print_r($request->validated());
-
         if (!session('cart')) {
-            return false;
+            throw new InvalidArgumentException("cart not found ");
         }
         $deliveryDetails = $this->getDeliveryDetails($request);
         $p_method = $deliveryDetails['Payment_Method'];

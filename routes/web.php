@@ -164,11 +164,11 @@ Route::post('order-proceed','ProductOrdering\bookingController@order_proceed')->
 |Payment Routes  Starts Here
 |----------------------------------------------------------------------------*/
 
-Route::get('proceed_to_Payment/{O_Id}','ProductOrdering\payment@proceed_to_Payment')->middleware('auth');
+Route::get('proceed_to_Payment/{O_Id}','ProductOrdering\PaymentController@proceed_to_Payment')->middleware('auth');
  
-Route::post("/payumoney/response","ProductOrdering\payment@payumoneyResponse")->middleware('auth');
+Route::post("/payumoney/response","ProductOrdering\PaymentController@payumoneyResponse")->middleware('auth');
 
-Route::post("/payu/response","ProductOrdering\payment@payumoneyResponse")->middleware('auth');
+Route::post("/payu/response","ProductOrdering\PaymentController@payumoneyResponse")->middleware('auth');
 /* The Below 2 routes are only for to handle unwanted access */
 Route::get('/payumoney/response', function () {
     return view('welcome');

@@ -19,4 +19,13 @@ class OrderRepository
 
         return $order;
     }
+
+    public function updatePaymentStatus(Order $order, $status)
+    {
+        $order->p_status = $status;
+        $order->p_status_Updated_By = 'Automatic';
+        $order->update();
+
+        return $order;
+    }
 }

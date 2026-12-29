@@ -12,9 +12,11 @@ class PromoCodeService
         $promo_code = $request->input('promo_code');
 
         if ($Coupen = Coupen_Code::where('code', $promo_code)->first()) {
-            session(['promocode' => $Coupen->code]);
-            session(['discount' => $Coupen->discount]);
-            session(['message' => '% Promo Code Applied Succesfully']);
+            session([
+                'promocode' => $Coupen->code,
+                'discount' => $Coupen->discount,
+                'message' => '% Promo Code Applied Succesfully',
+            ]);
             session()->reflash();
 
             return true;

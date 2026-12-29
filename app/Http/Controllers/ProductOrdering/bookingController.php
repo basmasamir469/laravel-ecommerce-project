@@ -41,7 +41,7 @@ namespace App\Http\Controllers\ProductOrdering;
         public function order_proceed(OrderProceedRequest $request)
         {
             $result = $this->bookingService->order_proceed($request);
-
+           
             if ($result['paymentmode'] == 'Online') {
                 return redirect('proceed_to_Payment/'.$result['order_id']);
             }

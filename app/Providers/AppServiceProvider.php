@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Contracts\PaymentGateway;
 use App\Notifications\Notification;
 use App\Notifications\emailNotification;
+use App\Payments\IndipayPaymentGateway;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -16,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->bind(Notification::class, emailNotification::class);
+        $this->app->bind(PaymentGateway::class, IndipayPaymentGateway::class);
     }
 
     /**
