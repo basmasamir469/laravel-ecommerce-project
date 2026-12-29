@@ -1,4 +1,35 @@
-<p align="left"><img src="https://rahulvijayam.com/wp-content/uploads/2021/11/1-2-1024x576.jpg" alt="Laravel Ecommerce Project " width="500"></p>
+### Single Responsibility Principle (SRP)
+
+- `CartController` handles request validation and HTTP responses. Cart operations such as adding products, changing quantities, removing items, clearing the cart, and calculating cart details are handled by `cartService`.
+- Payment workflow logic is handled by `PaymentService`; `PaymentController` delegates payment actions and returns the corresponding HTTP response.
+- Customer order status actions and admin order status actions are separated into `OrderStatusService` and `AdminOrderStatusService`.
+- Notification content is built by `NotificationMessageBuilder`, while `emailNotification` sends the built message.
+
+### Dependency Inversion Principle (DIP)
+
+- `PaymentService` depends on the `PaymentGateway` interface. `IndipayPaymentGateway` provides the current PayU integration, and `AppServiceProvider` binds the interface to that implementation.
+- Payment and order status services use the `Notification` interface to send messages instead of calling Laravel Mail directly.
+
+### Open/Closed Principle (OCP)
+
+- The payment gateway integration can be replaced by binding `PaymentGateway` to another implementation without changing `PaymentService`.
+
+### Notification Message Types
+
+`NotificationMessageBuilder` contains the content for order confirmation, payment success or failure, customer cancellation, shipping, delivery, and admin cancellation. Services select the message by passing its type through the `Notification` interface.
+
+### Repository Separation
+
+- `OrderRepository` handles order lookup, creation, and updates used by order status services.
+- `TransactionRepository` handles saving payment transactions.
+
+### Payment Method Values
+
+`App\Enums\PaymentMethod` centralizes the `Online` and `COD` values and is used by checkout validation and payment flow checks. It uses class constants to remain compatible with the PHP versions declared by this project.
+
+The controller directory and route references were also renamed from `Product_Ordering_Controller` to `ProductOrdering` for consistent naming.
+
+<!-- <p align="left"><img src="https://rahulvijayam.com/wp-content/uploads/2021/11/1-2-1024x576.jpg" alt="Laravel Ecommerce Project " width="500"></p>
 
  
 
@@ -55,4 +86,5 @@ If you discover a security vulnerability within project, please send an e-mail t
 
 ## License
 
-The project developed using laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The project developed using laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT). -->
+
