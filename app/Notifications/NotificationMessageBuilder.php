@@ -9,6 +9,10 @@ class NotificationMessageBuilder
     const ORDER_CONFIRMATION = 'order_confirmation';
     const PAYMENT_SUCCESS = 'payment_success';
     const PAYMENT_FAILURE = 'payment_failure';
+    const CUSTOMER_ORDER_CANCELLED = 'customer_order_cancelled';
+    const ORDER_SHIPPED = 'order_shipped';
+    const ORDER_DELIVERED = 'order_delivered';
+    const ADMIN_ORDER_CANCELLED = 'admin_order_cancelled';
 
     public function build($type, $order, $recipientName, array $context = [])
     {
@@ -19,6 +23,14 @@ class NotificationMessageBuilder
                 return $this->buildPaymentSuccess($order, $recipientName, $context);
             case self::PAYMENT_FAILURE:
                 return $this->buildPaymentFailure($order, $recipientName, $context);
+            case self::CUSTOMER_ORDER_CANCELLED:
+                return $this->buildCustomerOrderCancelled($order, $recipientName);
+            case self::ORDER_SHIPPED:
+                return $this->buildOrderShipped($order, $recipientName);
+            case self::ORDER_DELIVERED:
+                return $this->buildOrderDelivered($order, $recipientName);
+            case self::ADMIN_ORDER_CANCELLED:
+                return $this->buildAdminOrderCancelled($order, $recipientName, $context);
             default:
                 throw new InvalidArgumentException('Unsupported notification type: ' . $type);
         }
@@ -79,6 +91,72 @@ class NotificationMessageBuilder
                 <p><strong>Total Amount:</strong>' . $order->Amount . '</p>
                 <p><strong>Payment Method:</strong>' . $order->paymentmode . '</p>
                 <p><strong>Payment Status:</strong>' . $status . '</p>',
+        ];
+    }
+
+    private function buildCustomerOrderCancelled($order, $recipientName)
+    {
+        return [
+            'recipient' => $order->Customer_Emailid,
+            'recipient_name' => $recipientName,
+            'sender_name' => 'CodeTalentum',
+            'subject' => 'Hey' . $recipientName . ' Your  Order No: ' . $order->id . ' Was Cancelled Succesfully',
+            'WelcomeMessage' => 'Hello ' . $recipientName,
+            'emailBody' => 'The Following Order is Cancelled Succesfully <br>
+                <h4>Order Details: </h4><p> Order No:' . $order->id . $order->Order_Details . '</p>
+                <p><strong>Delivery Address:</strong>' . $order->Delivery_Address . '</p>
+                <p><strong>Total Amount:</strong>' . $order->Amount . '</p>
+                <p><strong>Payment Method:</strong>' . $order->paymentmode . '</p>
+                <p><strong>Payment Status:</strong>' . $order->p_status . '</p>',
+        ];
+    }
+
+    private function buildOrderShipped($order, $recipientName)
+    {
+        return [
+            'recipient' => $order->Customer_Emailid,
+            'recipient_name' => $recipientName,
+            'subject' => ' Your Gainaloe.com order ' . $order->id . ' is Shipped',
+            'WelcomeMessage' => 'Hello ' . $recipientName,
+            'emailBody' => '<p>Your Order has been Shipped. Your estimated delivery date is 3-5 working days. If you would like to view the status of your order or make any changes to it, please visit Your Orders on <a href="https://www.gainaloe.com">Gainaloe.com</a></p><br>
+                <h4>Order Details: </h4><p> Order No:' . $order->id . $order->Order_Details . '</p>
+                <p><strong>Delivery Address:</strong>' . $order->Delivery_Address . '</p>
+                <p><strong>Total Amount:</strong>' . $order->Amount . '</p>
+                <p><strong>Payment Method:</strong>' . $order->paymentmode . '</p>
+                <p><strong>Payment Status:</strong>' . $order->p_status . '</p>',
+        ];
+    }
+
+    private function buildOrderDelivered($order, $recipientName)
+    {
+        return [
+            'recipient' => $order->Customer_Emailid,
+            'recipient_name' => $recipientName,
+            'subject' => 'Your Gainaloe.com order ' . $order->id . ' is Delivered',
+            'WelcomeMessage' => 'Hello ' . $recipientName,
+            'emailBody' => '<p>Your Order has been delivered!<br>  </p>
+                <h4>Your Feed Back Matters a Lot! </h4>
+                <p> Kindly Share your feed back by using the following link <br>
+                <a href="#">Google Form Link</a></p>',
+        ];
+    }
+
+    private function buildAdminOrderCancelled($order, $recipientName, array $context)
+    {
+        $cancelledOn = isset($context['cancelled_on']) ? $context['cancelled_on'] : '';
+
+        return [
+            'recipient' => $order->Customer_Emailid,
+            'recipient_name' => $recipientName,
+            'subject' => 'Your Gainaloe.com order ' . $order->id . ' is Cancelled',
+            'WelcomeMessage' => 'Hello ' . $recipientName,
+            'emailBody' => '<p>Your Order Was Cancelled Successfully on ' . $cancelledOn . '<br>
+                As per Your Request, we have cancelled your Order. If you paid any payment with us, it will be refunded within 2-3 Working Days...</p>
+                <h4>Order Details: </h4><p> Order No:' . $order->id . $order->Order_Details . '</p>
+                <p><strong>Delivery Address:</strong>' . $order->Delivery_Address . '</p>
+                <p><strong>Total Amount:</strong>' . $order->Amount . '</p>
+                <p><strong>Payment Method:</strong>' . $order->paymentmode . '</p>
+                <p><strong>Payment Status:</strong>' . $order->p_status . '</p>',
         ];
     }
 }

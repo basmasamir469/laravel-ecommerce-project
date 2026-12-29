@@ -6,15 +6,29 @@ use App\Models\Order;
 
 class OrderRepository
 {
+    public function findById($id)
+    {
+        return Order::find($id);
+    }
+
     public function create(array $data)
     {
         $order = new Order();
-        $order->Customer_Emailid = $data['Customer_Emailid'];
-        $order->Delivery_Address = $data['Delivery_Address'];
-        $order->Order_Details = $data['Order_Details'];
-        $order->Coupen_Code = $data['Coupen_Code'];
-        $order->Amount = $data['Amount'];
-        $order->paymentmode = $data['paymentmode'];
+        foreach ($data as $attribute => $value) {
+            $order->{$attribute} = $value;
+        }
+
+        $order->save();
+
+        return $order;
+    }
+
+    public function update(Order $order, array $attributes)
+    {
+        foreach ($attributes as $attribute => $value) {
+            $order->{$attribute} = $value;
+        }
+
         $order->save();
 
         return $order;

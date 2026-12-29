@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\PaymentMethod;
 use App\Http\Requests\OrderProceedRequest;
 use App\Repositories\OrderRepository;
 use Illuminate\Support\Facades\Auth;
@@ -44,7 +45,7 @@ class bookingService
         ));
         $order_id = $Order?->id;
 
-        if ($p_method == 'Online') {
+        if ($p_method == PaymentMethod::ONLINE) {
             return array('paymentmode' => $p_method, 'order_id' =>  $order_id );
         }
 

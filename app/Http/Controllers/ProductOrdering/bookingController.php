@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers\ProductOrdering;
 
+    use App\Enums\PaymentMethod;
     use Illuminate\Http\Request;
     use App\Http\Requests\OrderProceedRequest;
     use App\Http\Controllers\Controller;
@@ -42,7 +43,7 @@ namespace App\Http\Controllers\ProductOrdering;
         {
             $result = $this->bookingService->order_proceed($request);
            
-            if ($result['paymentmode'] == 'Online') {
+            if ($result['paymentmode'] == PaymentMethod::ONLINE) {
                 return redirect('proceed_to_Payment/'.$result['order_id']);
             }
 

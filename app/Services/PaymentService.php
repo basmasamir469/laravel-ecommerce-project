@@ -34,7 +34,6 @@ class PaymentService
     public function proceedToPayment($id)
     {
         $order = Order::where('id', '=', $id)->first();
-
         $parameters = [
             'txnid' => substr(hash('sha256', mt_rand() . microtime()), 0, 20),
             'amount' => $order->Amount,
@@ -122,14 +121,17 @@ class PaymentService
         if ($isSuccess) {
             $data[] = 'O_id';
             $data[] = 'response';
+            $message = ["payment_success" => "payment is succeeded"];
         }
+
+        $message =  ['payment_failure' => 'Your Payment Failed'];
 
         Session::forget($data);
 
         session()->flash('success', 'Session data is Cleared');
 
         session([
-            'payment_failure' => 'Your Payment Failed',
+            $message,
             'O_id' => session('O_id'),
         ]);
 

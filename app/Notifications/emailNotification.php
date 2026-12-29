@@ -20,7 +20,7 @@ class emailNotification implements Notification
         Mail::send(['html' => 'emails.order_email'], $emailContent, function ($message) use ($emailContent) {
             $message->to($emailContent['recipient'], $emailContent['recipient_name'])
                 ->subject($emailContent['subject']);
-            $message->from('codetalentum@btao.in', 'Gainaloe');
+            $message->from('codetalentum@btao.in', isset($emailContent['sender_name']) ? $emailContent['sender_name'] : 'Gainaloe');
         });
     }
 }

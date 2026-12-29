@@ -62,9 +62,9 @@ Route::get('/user/dashboard', 'UserController@index')->middleware('auth');
     Route::get('/Orders', 'UserController@open_orders')->middleware('auth');
     Route::get('/Payments', 'UserController@open_transactions')->middleware('auth');
     
-Route::get('/Order-Status/{id}', 'Order_Status_Controller@Order_Status')->middleware('auth');
+Route::get('/Order-Status/{id}', 'OrderStatusController@Order_Status')->middleware('auth');
 
-Route::get('/Order-Cancel/{id}', 'Order_Status_Controller@Order_Cancel')->middleware('auth');
+Route::get('/Order-Cancel/{id}', 'OrderStatusController@Order_Cancel')->middleware('auth');
     
 
 /*
@@ -104,17 +104,17 @@ Route::group(['middleware'=>['auth','isAdmin']],function ()
     Route::get('admin-Transactions','Admin\LinksController@showTransactions');
        Route::get('admin-news-letter','Admin\LinksController@showNewsLetter');
        
-Route::get('admin-Order-Status/{id}', 'Admin\Order_Status_Controller@Order_Status');
-  Route::post('admin-Update-Shipping-Status','Admin\Order_Status_Controller@Update_Shipping_Status');
-  Route::post('admin-Update-Delivery-Status','Admin\Order_Status_Controller@Update_Delivery_Status');
+Route::get('admin-Order-Status/{id}', 'Admin\OrderStatusController@Order_Status');
+  Route::post('admin-Update-Shipping-Status','Admin\OrderStatusController@Update_Shipping_Status');
+  Route::post('admin-Update-Delivery-Status','Admin\OrderStatusController@Update_Delivery_Status');
   
-  Route::post('admin-Update-Payment-Status','Admin\Order_Status_Controller@Update_Payment_Status');
+  Route::post('admin-Update-Payment-Status','Admin\OrderStatusController@Update_Payment_Status');
 
-  Route::post('admin-Update-paymentmode-Status','Admin\Order_Status_Controller@Update_paymentmode_Status');
+  Route::post('admin-Update-paymentmode-Status','Admin\OrderStatusController@Update_paymentmode_Status');
  
-Route::get('admin-Order-Cancel/{id}', 'Admin\Order_Status_Controller@Order_Cancel');
+Route::get('admin-Order-Cancel/{id}', 'Admin\OrderStatusController@Order_Cancel');
 
-Route::get('admin-Order-Re-Cancel/{id}', 'Admin\Order_Status_Controller@Order_Re_Cancel');
+Route::get('admin-Order-Re-Cancel/{id}', 'Admin\OrderStatusController@Order_Re_Cancel');
     
 });
 
