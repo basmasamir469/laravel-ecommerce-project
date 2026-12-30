@@ -84,20 +84,20 @@ Route::get('/Order-Cancel/{id}', 'OrderStatusController@Order_Cancel')->middlewa
 Route::group(['middleware'=>['auth','isAdmin']],function ()
 {
     Route::get('/admin-dash', 'Admin\LinksController@index');
-    Route::get('/admin-all-users', 'Admin\LinksController@users');
-    Route::get('admin/role-edit/{id}','Admin\LinksController@show_user_role_edit_view');
+    Route::get('/admin-all-users', 'Admin\UserController@index');
+    Route::get('admin/role-edit/{id}','Admin\UserController@editRole');
     Route::post('admin/role-update/{id}','Admin\UserController@updaterole');
     Route::get('admin/delete-user/{id}','Admin\UserController@deleteuser');
-    Route::get('/admin-bin-users', 'Admin\LinksController@recycleusers');
+    Route::get('/admin-bin-users', 'Admin\UserController@recyclebin');
     Route::get('admin/restore-user/{id}','Admin\UserController@restore');
     Route::get('admin/confirm-delete-user/{id}','Admin\UserController@confirmdelete');
-    Route::get('/admin-products', 'Admin\LinksController@products');
+    Route::get('/admin-products', 'Admin\ProductController@index');
     Route::get('/admin-add-product', 'Admin\LinksController@show_add_product_screen');
     Route::post('/admin-store-product','Admin\ProductController@Store');
-    Route::get('/admin-product-edit/{id}','Admin\LinksController@ShowEditingScreen');
+    Route::get('/admin-product-edit/{id}','Admin\ProductController@edit');
     Route::put('/admin-product-update/{id}','Admin\ProductController@update');    
     Route::get('admin-product-delete/{id}','Admin\ProductController@deleteproduct');
-    Route::get('admin-bin-products','Admin\LinksController@recycleproducts');
+    Route::get('admin-bin-products','Admin\ProductController@recyclebin');
     Route::get('admin-product-restore/{id}','Admin\ProductController@restore');
     Route::get('admin-product-delete-confirm/{id}','Admin\ProductController@confirmdelete');
     Route::get('admin-Orders','Admin\LinksController@showorders');

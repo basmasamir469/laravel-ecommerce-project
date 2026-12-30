@@ -223,7 +223,7 @@
                               <div class="col-md-12">
                                   <div class="form-group">
                                       <label>Shop/Hide</label>
-                                      @if($Products->status==1)
+                                      @if($Products->status==\App\Enums\ProductStatus::ACTIVE)
                                          <input type="checkbox"  name="status"  checked>
                                       @else
                                          <input type="checkbox"  name="status" >

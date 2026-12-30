@@ -13,6 +13,7 @@ class NotificationMessageBuilder
     const ORDER_SHIPPED = 'order_shipped';
     const ORDER_DELIVERED = 'order_delivered';
     const ADMIN_ORDER_CANCELLED = 'admin_order_cancelled';
+    const CONTACT_MESSAGE = 'contact_message';
 
     public function build($type, $order, $recipientName, array $context = [])
     {
@@ -31,6 +32,8 @@ class NotificationMessageBuilder
                 return $this->buildOrderDelivered($order, $recipientName);
             case self::ADMIN_ORDER_CANCELLED:
                 return $this->buildAdminOrderCancelled($order, $recipientName, $context);
+            case self::CONTACT_MESSAGE:
+                return $this->buildContactMessage($recipientName, $context);
             default:
                 throw new InvalidArgumentException('Unsupported notification type: ' . $type);
         }
@@ -157,6 +160,25 @@ class NotificationMessageBuilder
                 <p><strong>Total Amount:</strong>' . $order->Amount . '</p>
                 <p><strong>Payment Method:</strong>' . $order->paymentmode . '</p>
                 <p><strong>Payment Status:</strong>' . $order->p_status . '</p>',
+        ];
+    }
+
+    private function buildContactMessage($recipientName, array $context)
+    {
+        $name = isset($context['name']) ? $context['name'] : '';
+        $email = isset($context['email']) ? $context['email'] : '';
+        $subject = isset($context['subject']) ? $context['subject'] : '';
+        $message = isset($context['message']) ? $context['message'] : '';
+
+        return [
+            'recipient' => 'rahulvijayanagaram@gmail.com',
+            'recipient_name' => $recipientName,
+            'sender_name' => 'CodeTalentum',
+            'subject' => 'Hello Admin New Mail From your Client/Customer:' . $subject,
+            'WelcomeMessage' => 'Hello Admin',
+            'emailBody' => 'I am ' . $name . '<br>
+                <p><strong>My Query/Message: </strong> :' . $message . '</p> <br>
+                <strong>My Emailid: </strong>' . $email . '<br>',
         ];
     }
 }

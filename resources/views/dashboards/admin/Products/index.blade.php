@@ -63,7 +63,7 @@
     
                                 <td>
                                              <?php
-                                                if( $item->status==1)
+                                                if( $item->status==\App\Enums\ProductStatus::ACTIVE)
                                                 {
                                                     echo '<p class="badge badge-pill btn-success"><i class="fas fa-check "></i></p>';
                                                 }
